@@ -103,20 +103,50 @@
       <li>
         <h3>Resized the images</h3>
         <p>Each image must be under 300 kB. Photos from a phone or camera are several megabytes, so I made them smaller before committing. To check sizes in the terminal:</p>
-<pre><code>$ ls -lh images images/assignments</code></pre>
-        <div class="todo">paste the real output, showing every image under 300 kB, and say which tool you used to resize the photo.</div>
+<pre><code>$ ls -l images images/assignments
+<span class="out">images:
+   239  favicon.svg
+ 42130  kevin.webp
+
+images/assignments:
+142039  week01-github-profile.png
+ 97708  week01-new-repo-form.png
+264647  week01-source-control.png
+154458  week01-ssh-key-invalid.png
+170452  week01-ssh-key.png
+127381  week01-workspace.jpg</span></code></pre>
+        <p>(Sizes in bytes; 300 kB is about 300,000.) One screenshot, of my VS Code workspace, was 317 kB as a PNG. I resized it to 1400 pixels wide and saved it as a JPEG, which brought it to 124 kB. I used a short PowerShell script with the image tools built into Windows, so I did not need to install anything:</p>
+<pre><code>Add-Type -AssemblyName System.Drawing
+$src = [System.Drawing.Image]::FromFile("Screenshot.png")
+$w = 1400; $h = [int]($src.Height * $w / $src.Width)
+$bmp = New-Object System.Drawing.Bitmap $w, $h
+$g = [System.Drawing.Graphics]::FromImage($bmp)
+$g.InterpolationMode = "HighQualityBicubic"
+$g.DrawImage($src, 0, 0, $w, $h)
+$jpeg = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq "image/jpeg" }
+$q = New-Object System.Drawing.Imaging.EncoderParameters 1
+$q.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter ([System.Drawing.Imaging.Encoder]::Quality), 82L
+$bmp.Save("week01-workspace.jpg", $jpeg, $q)</code></pre>
+        <p>Screenshots of text stay sharp as PNG; photos are much smaller as JPEG or WebP. Free alternatives: <a href="https://squoosh.app">squoosh.app</a> in the browser, or Paint → Resize.</p>
       </li>
 
       <li>
         <h3>Published with GitHub Pages</h3>
         <p>In the repository on GitHub: <strong>Settings</strong> → <strong>Pages</strong> → under <em>Build and deployment</em>, Source: <strong>Deploy from a branch</strong> → Branch: <strong>main</strong>, folder <strong>/ (root)</strong> → <strong>Save</strong>. After a minute the page shows "Your site is live at https://kevinbest1.github.io". Every <code>git push</code> to <code>main</code> now updates the site.</p>
+        <p>For a repository named <code>username.github.io</code>, GitHub turns this on by itself: my site was already live a minute after my first push, before I opened the Pages settings. The settings page is still where to check it.</p>
         <div class="todo">screenshot of Settings → Pages showing the site is live: save as images/assignments/week02-pages.png</div>
       </li>
 
       <li>
         <h3>Checked it at its public address</h3>
-        <p>I opened <a href="https://kevinbest1.github.io">https://kevinbest1.github.io</a> on my computer and on my phone, and clicked every menu link.</p>
-        <div class="todo">confirm each of the six pages opened from the menu on the live site.</div>
+        <p>I opened <a href="https://kevinbest1.github.io">https://kevinbest1.github.io</a> and clicked every menu link. I also checked from the terminal that each page answers. <code>200</code> means "found"; a missing page would give <code>404</code>:</p>
+<pre><code>$ for u in "" about.html assignments/week01-git.html assignments/week01-editor.html assignments/week02-website.html public-speaking.html; do curl -s -o /dev/null -w "%{http_code}  /$u\n" https://kevinbest1.github.io/$u; done
+<span class="out">200  /
+200  /about.html
+200  /assignments/week01-git.html
+200  /assignments/week01-editor.html
+200  /assignments/week02-website.html
+200  /public-speaking.html</span></code></pre>
       </li>
     </ol>
 

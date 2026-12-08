@@ -86,7 +86,10 @@ $ clip &lt; ~/.ssh/id_ed25519.pub</code></pre>
       <li>
         <h3>Added the key to GitHub</h3>
         <p>On GitHub: profile picture → <strong>Settings</strong> → <strong>SSH and GPG keys</strong> → <strong>New SSH key</strong>. I gave it the title "kevinbest1 laptop", left the type as Authentication Key, pasted the whole line from <code>id_ed25519.pub</code>, and clicked <strong>Add SSH key</strong>.</p>
-        <div class="todo">screenshot of the SSH and GPG keys page showing the new key: save as images/assignments/week01-ssh-key.png</div>
+        <figure>
+          <img src="../images/assignments/week01-ssh-key.png" alt="GitHub SSH keys page listing the authentication key kevinbest1 laptop, fingerprint SHA256:HxknPsNI…, added on Dec 8, 2026, read/write" width="1836" height="1048" loading="lazy">
+          <figcaption>The key on GitHub. Its fingerprint matches the one ssh-keygen printed in step 4.</figcaption>
+        </figure>
       </li>
 
       <li>
@@ -161,8 +164,11 @@ $ git push
 <span class="out">c1c2cbb Add About, assignment and public speaking pages
 ef8829e Add home page
 1f7a460 Initial commit</span></code></pre>
-        <p>Each line is one commit: a short ID, then its message, newest first. "Initial commit" is the README GitHub made when I created the repository.</p>
-        <div class="todo">screenshot of git log --oneline in the VS Code terminal: save as images/assignments/week01-git-log.png</div>
+        <p>Each line is one commit: a short ID, then its message, newest first. "Initial commit" is the README GitHub made when I created the repository. Later I ran it again in the VS Code terminal, after making a commit from the Source Control panel (<a href="week01-editor.html">Code editor</a>, step 5):</p>
+        <figure>
+          <img src="../images/assignments/week01-workspace.jpg" alt="Visual Studio Code with the kevinbest1.github.io folder open: Source Control panel and commit graph on the left, terminal at the bottom showing git log --oneline" width="1400" height="809" loading="lazy">
+          <figcaption><code>git log --oneline</code> in the VS Code terminal. The newest commit, 6ccba2e, was made from the Source Control panel.</figcaption>
+        </figure>
       </li>
     </ol>
 

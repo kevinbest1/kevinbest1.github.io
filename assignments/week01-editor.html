@@ -66,7 +66,11 @@ Extension 'ritwickdey.liveserver' v5.7.10 was successfully installed.</span></co
       <li>
         <h3>Committed from the Source Control panel</h3>
         <p>After changing a page, I clicked <strong>Source Control</strong> in the left bar (or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>). The changed files are listed under <em>Changes</em>. I clicked the <strong>+</strong> next to each file to stage it, typed a message in the box at the top, clicked <strong>Commit</strong>, then <strong>Sync Changes</strong> to push. It runs the same <code>git add</code>, <code>git commit</code> and <code>git push</code> as the terminal, with buttons.</p>
-        <div class="todo">screenshot of the Source Control panel with your message typed: save as images/assignments/week01-source-control.png, and write the commit message you used.</div>
+        <p>My message was <code>Document real outputs and problems on the Git page</code>, and it became commit <code>6ccba2e</code>.</p>
+        <figure>
+          <img src="../images/assignments/week01-source-control.png" alt="VS Code Source Control panel: commit message typed, week01-git.html under Staged Changes, two images still under Changes, and the commit graph below" width="1914" height="1104" loading="lazy">
+          <figcaption>The Source Control panel just before I clicked Commit. Notice the two pictures still under <em>Changes</em>: see Problems below.</figcaption>
+        </figure>
       </li>
     </ol>
 
@@ -77,10 +81,19 @@ Extension 'ritwickdey.liveserver' v5.7.10 was successfully installed.</span></co
     </dl>
 
     <h3>My workspace</h3>
-    <div class="todo">screenshot of VS Code with the site open: the file list on the left, a page in the editor, the terminal at the bottom, and Live Server running. Save as images/assignments/week01-workspace.png.</div>
+    <figure>
+      <img src="../images/assignments/week01-workspace.jpg" alt="Visual Studio Code with the kevinbest1.github.io folder open: Source Control panel and commit graph on the left, terminal at the bottom showing git log --oneline" width="1400" height="809" loading="lazy">
+      <figcaption>My workspace: Source Control and the commit graph on the left, the built-in terminal at the bottom, and "Go Live" (Live Server) in the status bar at the bottom right.</figcaption>
+    </figure>
 
     <h2>Problems and how I solved them</h2>
-    <div class="todo">a real problem from this task and the fix. If none happened, say what you checked so it would not happen.</div>
+    <h3>My commit left two files behind, and did not reach GitHub</h3>
+    <p>In the Source Control panel I clicked <strong>+</strong> on <code>week01-git.html</code> only. The two screenshots that page shows stayed under <em>Changes</em>, so the commit had a page pointing at pictures that were not in it. After clicking <strong>Commit</strong>, the graph showed <em>Outgoing Changes</em>: the commit existed on my computer but was not on GitHub yet, because Commit does not push. The terminal showed the same:</p>
+<pre><code>$ git status -sb
+<span class="out">## main...origin/main [ahead 1]
+?? images/assignments/week01-new-repo-form.png
+?? images/assignments/week01-ssh-key-invalid.png</span></code></pre>
+    <p>The fix: stage everything with the <strong>+</strong> next to the word <em>Changes</em> (not next to one file), commit, then click <strong>Sync Changes</strong>, which pushes. "ahead 1" means one commit is waiting to be pushed; after pushing, <code>git status -sb</code> shows no "ahead".</p>
 
     <h2>What I learned</h2>
     <p class="todo">two or three sentences in your own words.</p>
