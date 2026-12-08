@@ -92,41 +92,76 @@ $ clip &lt; ~/.ssh/id_ed25519.pub</code></pre>
       <li>
         <h3>Tested the connection</h3>
 <pre><code>$ ssh -T git@github.com</code></pre>
-        <p>The first time, SSH asks whether to trust github.com. I checked the fingerprint against the one GitHub publishes in its docs and typed <code>yes</code>.</p>
-        <div class="todo">paste the real reply. It should read: Hi kevinbest1! You've successfully authenticated, but GitHub does not provide shell access.</div>
+        <p>The first time, SSH asks whether to trust github.com. Before connecting, I printed GitHub's key fingerprint and compared it with the one GitHub publishes (<a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints">GitHub's SSH key fingerprints</a>). They matched, so I was talking to the real GitHub:</p>
+<pre><code>$ ssh-keyscan -t ed25519 github.com | ssh-keygen -lf -
+<span class="out">256 SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU github.com (ED25519)</span>
+$ ssh -o StrictHostKeyChecking=accept-new -T git@github.com
+<span class="out">Warning: Permanently added 'github.com' (ED25519) to the list of known hosts.
+Hi kevinbest1! You've successfully authenticated, but GitHub does not provide shell access.</span></code></pre>
+        <p>"Hi kevinbest1!" means GitHub recognised my key. The "no shell access" part is normal: GitHub only lets you use Git over SSH, not log in.</p>
       </li>
 
       <li>
         <h3>Created the repository</h3>
-        <p>On GitHub: <strong>+</strong> (top right) → <strong>New repository</strong>. Name: <code>kevinbest1.github.io</code>, exactly my username followed by <code>.github.io</code>. Visibility: <strong>Public</strong>. I ticked <strong>Add a README file</strong> so the repository was not empty, then clicked <strong>Create repository</strong>.</p>
-        <div class="todo">screenshot of the new repository page: save as images/assignments/week01-new-repo.png</div>
+        <p>On GitHub: <strong>+</strong> (top right) → <strong>New repository</strong>. Name: <code>kevinbest1.github.io</code>, exactly my username followed by <code>.github.io</code>. Visibility: <strong>Public</strong>. I ticked <strong>Add a README file</strong> so the repository was not empty, then clicked <strong>Create repository</strong> at the bottom of the page.</p>
+        <figure>
+          <img src="../images/assignments/week01-new-repo-form.png" alt="GitHub new repository form: owner kevinbest1, name kevinbest1.github.io marked available, visibility Public, README on" width="1309" height="1023" loading="lazy">
+          <figcaption>The new repository form. The green tick only means the name is free; the repository exists only after clicking Create repository.</figcaption>
+        </figure>
       </li>
 
       <li>
         <h3>Cloned it, added a file, committed and pushed</h3>
         <p>On the repository page, <strong>Code</strong> → <strong>SSH</strong> gives the address to clone. In the folder where I keep my work:</p>
 <pre><code>$ git clone git@github.com:kevinbest1/kevinbest1.github.io.git
+<span class="out">Cloning into 'kevinbest1.github.io'...</span>
 $ cd kevinbest1.github.io
 $ git config user.name "Kevin Kamanzi"
-$ git config user.email "191680395+kevinbest1@users.noreply.github.com"</code></pre>
-        <p>Then I added my first page and sent it to GitHub:</p>
-<pre><code>$ git status
-$ git add index.html
+$ git config user.email "191680395+kevinbest1@users.noreply.github.com"
+$ ls
+<span class="out">README.md</span></code></pre>
+        <p>The clone held only the README that GitHub made. I copied my site files into the folder, then added the home page and what it needs (the stylesheet, my photo, the icon and the font) and sent them to GitHub:</p>
+<pre><code>$ git status --short
+<span class="out">?? about.html
+?? assignments/
+?? fonts/
+?? images/
+?? index.html
+?? public-speaking.html
+?? style.css</span>
+$ git add index.html style.css images/kevin.webp images/favicon.svg fonts
 $ git commit -m "Add home page"
-$ git push</code></pre>
+<span class="out">[main ef8829e] Add home page
+ 5 files changed, 241 insertions(+)
+ create mode 100644 fonts/space-grotesk-latin.woff2
+ create mode 100644 images/favicon.svg
+ create mode 100644 images/kevin.webp
+ create mode 100644 index.html
+ create mode 100644 style.css</span>
+$ git push
+<span class="out">To github.com:kevinbest1/kevinbest1.github.io.git
+   1f7a460..ef8829e  main -&gt; main</span></code></pre>
+        <p><code>??</code> in <code>git status --short</code> means "untracked": Git sees the file but is not keeping track of it yet. Then I committed the other pages the same way:</p>
+<pre><code>$ git add -A
+$ git commit -m "Add About, assignment and public speaking pages"
+$ git push
+<span class="out">   ef8829e..c1c2cbb  main -&gt; main</span></code></pre>
         <dl class="facts">
           <dt><code>git status</code></dt><dd>shows which files changed and which are ready to commit</dd>
           <dt><code>git add</code></dt><dd>puts a file in the "staging area", the list of changes for the next commit</dd>
           <dt><code>git commit -m</code></dt><dd>saves the staged changes as one snapshot with a message saying what changed</dd>
           <dt><code>git push</code></dt><dd>uploads my new commits to the repository on GitHub</dd>
+          <dt><code>git add -A</code></dt><dd>stages every new, changed and deleted file at once</dd>
         </dl>
-        <div class="todo">paste the real output of clone, commit and push.</div>
       </li>
 
       <li>
         <h3>Looked at my commit history</h3>
-<pre><code>$ git log --oneline</code></pre>
-        <p>Each line is one commit: a short ID, then its message, newest first.</p>
+<pre><code>$ git log --oneline
+<span class="out">c1c2cbb Add About, assignment and public speaking pages
+ef8829e Add home page
+1f7a460 Initial commit</span></code></pre>
+        <p>Each line is one commit: a short ID, then its message, newest first. "Initial commit" is the README GitHub made when I created the repository.</p>
         <div class="todo">screenshot of git log --oneline in the VS Code terminal: save as images/assignments/week01-git-log.png</div>
       </li>
     </ol>
@@ -139,7 +174,25 @@ $ git push</code></pre>
     <p>The computer's global Git settings, and its saved GitHub sign-in, belong to a different account. Running <code>--global</code> would have changed them for that account's work too. So I set my name and email <strong>only for my repository</strong>, by running <code>git config</code> without <code>--global</code> inside the repository folder (step 8). I also used SSH, not the saved HTTPS sign-in, so my pushes go to my own account. To check which name a repository will use:</p>
 <pre><code>$ git config user.name
 <span class="out">Kevin Kamanzi</span></code></pre>
-    <div class="todo">any other real problem you meet while doing the steps above, and the fix.</div>
+    <h3>"Key is invalid" when adding the SSH key</h3>
+    <figure>
+      <img src="../images/assignments/week01-ssh-key-invalid.png" alt="GitHub SSH keys page with a red banner: Key is invalid. You must supply a key in OpenSSH public key format" width="1789" height="1029" loading="lazy">
+      <figcaption>GitHub refused my first attempt.</figcaption>
+    </figure>
+    <p>The key was fine; what I pasted was not the key. Between copying it and pasting it I had taken a screenshot, and a screenshot also goes onto the clipboard, replacing whatever was there. The fix: copy the key again, paste it straight away, and check the box shows one line starting with <code>ssh-ed25519</code> before clicking Add. In PowerShell this copies the key and prints the clipboard back, to be sure:</p>
+<pre><code>PS&gt; Get-Content "$HOME\.ssh\id_ed25519.pub" -Raw | ForEach-Object { $_.Trim() } | Set-Clipboard
+PS&gt; Get-Clipboard
+<span class="out">ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGQeGiwrttYvV2Hs+gGAh9LtfCNFrFy7SOm7Oet2DuWl kevinbest1 laptop</span></code></pre>
+
+    <h3>"Repository not found" after creating the repository</h3>
+<pre><code>$ git ls-remote git@github.com:kevinbest1/kevinbest1.github.io.git
+<span class="out">ERROR: Repository not found.
+fatal: Could not read from remote repository.</span></code></pre>
+    <p>I had filled in the form and seen the green "kevinbest1.github.io is available", but had not yet clicked <strong>Create repository</strong> at the bottom of the page. "Available" only means the name is free. After clicking it, the same command listed the repository's <code>main</code> branch.</p>
+
+    <h3>"LF will be replaced by CRLF" warnings</h3>
+<pre><code><span class="out">warning: in the working copy of 'index.html', LF will be replaced by CRLF the next time Git touches it</span></code></pre>
+    <p>Not an error. Windows ends each line of text with two characters (CRLF), Linux and macOS with one (LF). Git on Windows converts between them and warns when it sees files with LF endings. The site is not affected.</p>
 
     <h2>What I learned</h2>
     <p class="todo">two or three sentences in your own words.</p>
