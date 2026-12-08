@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code editor | Kevin Kamanzi</title>
+  <meta name="description" content="Week 1, Task 2: setting up Visual Studio Code with its built-in terminal, Live Server and the Source Control panel.">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">Kevin Kamanzi</a>
+      <nav aria-label="Main menu">
+        <ul class="menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../assignments/week01-git.html">Git and GitHub</a></li>
+        <li><a href="../assignments/week01-editor.html" aria-current="page">Code editor</a></li>
+        <li><a href="../assignments/week02-website.html">Building this website</a></li>
+        <li><a href="../public-speaking.html">Public speaking</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p class="kicker">Week 1 · Task 2</p>
+    <h1>Code editor</h1>
+
+    <h2>The assignment</h2>
+    <p>Install a code editor, open my repository in it, run Git from its built-in terminal, add a live preview extension, and make at least one commit from the editor's Source Control panel.</p>
+
+    <h2>What I did</h2>
+    <ol class="steps">
+      <li>
+        <h3>Installed Visual Studio Code</h3>
+        <p>I chose Visual Studio Code (VS Code), the editor the assignment recommends. It is free, has Git built in, and has a large set of extensions. I downloaded it from <a href="https://code.visualstudio.com">code.visualstudio.com</a> and installed it with the default options, keeping <strong>Add to PATH</strong> ticked so the <code>code</code> command works in a terminal. To check:</p>
+<pre><code>$ code --version
+<span class="out">1.143.1</span></code></pre>
+      </li>
+
+      <li>
+        <h3>Opened my repository folder</h3>
+        <p><strong>File</strong> → <strong>Open Folder…</strong> → chose the <code>kevinbest1.github.io</code> folder → <strong>Select Folder</strong>. When VS Code asked "Do you trust the authors of the files in this folder?" I clicked <strong>Yes, I trust the authors</strong>, because I wrote them. The same thing from a terminal:</p>
+<pre><code>$ code kevinbest1.github.io</code></pre>
+      </li>
+
+      <li>
+        <h3>Used the built-in terminal for Git</h3>
+        <p><strong>Terminal</strong> → <strong>New Terminal</strong> (or <kbd>Ctrl</kbd> + <kbd>`</kbd>) opens a terminal at the bottom, already inside the repository folder. I ran my Git commands there:</p>
+<pre><code>$ git status
+$ git log --oneline</code></pre>
+        <p>To make it Git Bash instead of PowerShell: the <strong>⌄</strong> next to <strong>+</strong> in the terminal panel → <strong>Git Bash</strong>.</p>
+      </li>
+
+      <li>
+        <h3>Installed Live Server</h3>
+        <p><strong>Extensions</strong> in the left bar (or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd>) → searched <em>Live Server</em> → the one by Ritwick Dey → <strong>Install</strong>. From a terminal it is one command:</p>
+<pre><code>$ code --install-extension ritwickdey.LiveServer
+<span class="out">Installing extension 'ritwickdey.liveserver'...
+Extension 'ritwickdey.liveserver' v5.7.10 was successfully installed.</span></code></pre>
+        <p>Then I right-clicked <code>index.html</code> → <strong>Open with Live Server</strong>. The site opens in the browser at <code>http://127.0.0.1:5500</code> and refreshes every time I save a file, so I see each change straight away.</p>
+      </li>
+
+      <li>
+        <h3>Committed from the Source Control panel</h3>
+        <p>After changing a page, I clicked <strong>Source Control</strong> in the left bar (or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>). The changed files are listed under <em>Changes</em>. I clicked the <strong>+</strong> next to each file to stage it, typed a message in the box at the top, clicked <strong>Commit</strong>, then <strong>Sync Changes</strong> to push. It runs the same <code>git add</code>, <code>git commit</code> and <code>git push</code> as the terminal, with buttons.</p>
+        <div class="todo">screenshot of the Source Control panel with your message typed: save as images/assignments/week01-source-control.png, and write the commit message you used.</div>
+      </li>
+    </ol>
+
+    <h3>Extensions I use and why</h3>
+    <dl class="facts">
+      <dt>Live Server</dt><dd>refreshes the page in the browser as I save, for writing HTML and CSS</dd>
+      <dt>Python, Pylance</dt><dd>already installed for my Python course work: running, checking and auto-completing Python</dd>
+    </dl>
+
+    <h3>My workspace</h3>
+    <div class="todo">screenshot of VS Code with the site open: the file list on the left, a page in the editor, the terminal at the bottom, and Live Server running. Save as images/assignments/week01-workspace.png.</div>
+
+    <h2>Problems and how I solved them</h2>
+    <div class="todo">a real problem from this task and the fix. If none happened, say what you checked so it would not happen.</div>
+
+    <h2>What I learned</h2>
+    <p class="todo">two or three sentences in your own words.</p>
+
+    <h2>Files and references</h2>
+    <ul>
+      <li>VS Code Docs, <a href="https://code.visualstudio.com/docs/sourcecontrol/overview">Using Git source control in VS Code</a> and <a href="https://code.visualstudio.com/docs/terminal/basics">Terminal basics</a></li>
+      <li><a href="https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer">Live Server</a> by Ritwick Dey</li>
+      <li>Help: Claude (an AI assistant) walked me through the steps and helped write this page.</li>
+    </ul>
+  </main>
+  <footer class="site-footer">
+    <p>Kevin Kamanzi · Applied Physics, University of Rwanda · Hand-written HTML and CSS, published with GitHub Pages.</p>
+  </footer>
+</body>
+</html>

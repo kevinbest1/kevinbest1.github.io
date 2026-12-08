@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git and GitHub | Kevin Kamanzi</title>
+  <meta name="description" content="Week 1, Task 1: installing and setting up Git, creating an SSH key, and pushing my first commit to GitHub.">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">Kevin Kamanzi</a>
+      <nav aria-label="Main menu">
+        <ul class="menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../assignments/week01-git.html" aria-current="page">Git and GitHub</a></li>
+        <li><a href="../assignments/week01-editor.html">Code editor</a></li>
+        <li><a href="../assignments/week02-website.html">Building this website</a></li>
+        <li><a href="../public-speaking.html">Public speaking</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p class="kicker">Week 1 · Task 1</p>
+    <h1>Git and GitHub</h1>
+
+    <h2>The assignment</h2>
+    <p>Create a GitHub account, install Git and set my name and email, create an SSH key and add it to GitHub, then create a public repository named <code>kevinbest1.github.io</code>, clone it, and commit and push a file.</p>
+
+    <h2>What I did</h2>
+    <p>I worked on Windows 11, in Git Bash and in the terminal inside Visual Studio Code. Lines starting with <code>$</code> are what I typed. The grey lines below them are what the computer printed back.</p>
+
+    <ol class="steps">
+      <li>
+        <h3>Created a GitHub account</h3>
+        <p>I signed up at <a href="https://github.com">github.com</a> with the username <strong>kevinbest1</strong>. The username matters because it becomes the website address: <code>https://kevinbest1.github.io</code>.</p>
+        <figure>
+          <img src="../images/assignments/week01-github-profile.png" alt="GitHub settings page showing the personal account kevinbest1" width="1792" height="1015" loading="lazy">
+          <figcaption>My GitHub account settings, Public profile.</figcaption>
+        </figure>
+      </li>
+
+      <li>
+        <h3>Checked that Git is installed</h3>
+        <p>Git was already installed on my computer. This command prints its version, which proves it works:</p>
+<pre><code>$ git --version
+<span class="out">git version 2.55.0.windows.3</span></code></pre>
+        <p>If it is not installed, download it from <a href="https://git-scm.com/downloads">git-scm.com/downloads</a> and keep the default options in the installer.</p>
+      </li>
+
+      <li>
+        <h3>Set my name and email</h3>
+        <p>Git writes a name and an email into every commit. On your own computer, set them once for every repository with <code>--global</code>:</p>
+<pre><code>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"</code></pre>
+        <p>I did <strong>not</strong> run these. This computer's global settings belong to another account, so I set my name and email only inside my repository, in step 8. The reason is in <a href="#problems">Problems</a> below. For the email I used the private "noreply" address GitHub gives every account (Settings → Emails), which links my commits to my account without showing my real email publicly.</p>
+      </li>
+
+      <li>
+        <h3>Created an SSH key</h3>
+        <p>An SSH key is a pair of files: a private key that stays on my computer and a public key that I give to GitHub. With it, GitHub knows it is me without asking for a password every time I push.</p>
+<pre><code>$ ssh-keygen -t ed25519 -C "kevinbest1 laptop" -N "" -f ~/.ssh/id_ed25519
+<span class="out">Created directory '/c/Users/HP/.ssh'.
+Generating public/private ed25519 key pair.
+Your identification has been saved in /c/Users/HP/.ssh/id_ed25519
+Your public key has been saved in /c/Users/HP/.ssh/id_ed25519.pub
+The key fingerprint is:
+SHA256:HxknPsNIwntgJe7ZSEr9ZThdrwiHtUMyGt/kyL0zp1k kevinbest1 laptop</span></code></pre>
+        <dl class="facts">
+          <dt><code>-t ed25519</code></dt><dd>the key type GitHub recommends</dd>
+          <dt><code>-C</code></dt><dd>a label, so I can recognise the key later</dd>
+          <dt><code>-N ""</code></dt><dd>no passphrase. Without it, ssh-keygen asks you to type one; a passphrase is safer on a computer other people use.</dd>
+          <dt><code>-f</code></dt><dd>where to save it, the default <code>~/.ssh/id_ed25519</code></dd>
+        </dl>
+        <p>The first line shows there was no <code>.ssh</code> folder yet: this was the first SSH key on this computer.</p>
+        <p>Then I printed the public key to check it, and copied it to the clipboard. Only the <code>.pub</code> file is ever shared; the private key never leaves the computer:</p>
+<pre><code>$ cat ~/.ssh/id_ed25519.pub
+<span class="out">ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGQeGiwrttYvV2Hs+gGAh9LtfCNFrFy7SOm7Oet2DuWl kevinbest1 laptop</span>
+$ clip &lt; ~/.ssh/id_ed25519.pub</code></pre>
+      </li>
+
+      <li>
+        <h3>Added the key to GitHub</h3>
+        <p>On GitHub: profile picture → <strong>Settings</strong> → <strong>SSH and GPG keys</strong> → <strong>New SSH key</strong>. I gave it the title "kevinbest1 laptop", left the type as Authentication Key, pasted the whole line from <code>id_ed25519.pub</code>, and clicked <strong>Add SSH key</strong>.</p>
+        <div class="todo">screenshot of the SSH and GPG keys page showing the new key: save as images/assignments/week01-ssh-key.png</div>
+      </li>
+
+      <li>
+        <h3>Tested the connection</h3>
+<pre><code>$ ssh -T git@github.com</code></pre>
+        <p>The first time, SSH asks whether to trust github.com. I checked the fingerprint against the one GitHub publishes in its docs and typed <code>yes</code>.</p>
+        <div class="todo">paste the real reply. It should read: Hi kevinbest1! You've successfully authenticated, but GitHub does not provide shell access.</div>
+      </li>
+
+      <li>
+        <h3>Created the repository</h3>
+        <p>On GitHub: <strong>+</strong> (top right) → <strong>New repository</strong>. Name: <code>kevinbest1.github.io</code>, exactly my username followed by <code>.github.io</code>. Visibility: <strong>Public</strong>. I ticked <strong>Add a README file</strong> so the repository was not empty, then clicked <strong>Create repository</strong>.</p>
+        <div class="todo">screenshot of the new repository page: save as images/assignments/week01-new-repo.png</div>
+      </li>
+
+      <li>
+        <h3>Cloned it, added a file, committed and pushed</h3>
+        <p>On the repository page, <strong>Code</strong> → <strong>SSH</strong> gives the address to clone. In the folder where I keep my work:</p>
+<pre><code>$ git clone git@github.com:kevinbest1/kevinbest1.github.io.git
+$ cd kevinbest1.github.io
+$ git config user.name "Kevin Kamanzi"
+$ git config user.email "191680395+kevinbest1@users.noreply.github.com"</code></pre>
+        <p>Then I added my first page and sent it to GitHub:</p>
+<pre><code>$ git status
+$ git add index.html
+$ git commit -m "Add home page"
+$ git push</code></pre>
+        <dl class="facts">
+          <dt><code>git status</code></dt><dd>shows which files changed and which are ready to commit</dd>
+          <dt><code>git add</code></dt><dd>puts a file in the "staging area", the list of changes for the next commit</dd>
+          <dt><code>git commit -m</code></dt><dd>saves the staged changes as one snapshot with a message saying what changed</dd>
+          <dt><code>git push</code></dt><dd>uploads my new commits to the repository on GitHub</dd>
+        </dl>
+        <div class="todo">paste the real output of clone, commit and push.</div>
+      </li>
+
+      <li>
+        <h3>Looked at my commit history</h3>
+<pre><code>$ git log --oneline</code></pre>
+        <p>Each line is one commit: a short ID, then its message, newest first.</p>
+        <div class="todo">screenshot of git log --oneline in the VS Code terminal: save as images/assignments/week01-git-log.png</div>
+      </li>
+    </ol>
+
+    <h2 id="problems">Problems and how I solved them</h2>
+    <h3>Someone else's Git name was already set on this computer</h3>
+    <p>Before setting my name, I checked what Git already had:</p>
+<pre><code>$ git config --global user.name
+<span class="out">benrhema</span></code></pre>
+    <p>The computer's global Git settings, and its saved GitHub sign-in, belong to a different account. Running <code>--global</code> would have changed them for that account's work too. So I set my name and email <strong>only for my repository</strong>, by running <code>git config</code> without <code>--global</code> inside the repository folder (step 8). I also used SSH, not the saved HTTPS sign-in, so my pushes go to my own account. To check which name a repository will use:</p>
+<pre><code>$ git config user.name
+<span class="out">Kevin Kamanzi</span></code></pre>
+    <div class="todo">any other real problem you meet while doing the steps above, and the fix.</div>
+
+    <h2>What I learned</h2>
+    <p class="todo">two or three sentences in your own words.</p>
+
+    <h2>Files and references</h2>
+    <ul>
+      <li>My repository: <a href="https://github.com/kevinbest1/kevinbest1.github.io">github.com/kevinbest1/kevinbest1.github.io</a></li>
+      <li>GitHub Docs, <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent">Generating a new SSH key</a> and <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection">Testing your SSH connection</a></li>
+      <li>GitHub Docs, <a href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address">Setting your commit email address</a></li>
+      <li><a href="https://git-scm.com/book/en/v2">Pro Git</a>, chapters 1 and 2</li>
+      <li>Help: Claude (an AI assistant) walked me through the commands and helped write this page.</li>
+    </ul>
+  </main>
+  <footer class="site-footer">
+    <p>Kevin Kamanzi · Applied Physics, University of Rwanda · Hand-written HTML and CSS, published with GitHub Pages.</p>
+  </footer>
+</body>
+</html>

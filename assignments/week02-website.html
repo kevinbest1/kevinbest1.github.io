@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building this website | Kevin Kamanzi</title>
+  <meta name="description" content="Task 3: how this documentation site is organised, how the first page was written, and how it is published with GitHub Pages.">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html">Kevin Kamanzi</a>
+      <nav aria-label="Main menu">
+        <ul class="menu">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../assignments/week01-git.html">Git and GitHub</a></li>
+        <li><a href="../assignments/week01-editor.html">Code editor</a></li>
+        <li><a href="../assignments/week02-website.html" aria-current="page">Building this website</a></li>
+        <li><a href="../public-speaking.html">Public speaking</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <p class="kicker">Task 3</p>
+    <h1>Building this website</h1>
+
+    <h2>The assignment</h2>
+    <p>Build a personal site with six pages linked from one menu, using hand-written HTML and CSS, publish it with GitHub Pages, and keep every image under 300 kB.</p>
+
+    <h2>Why hand-written HTML and CSS</h2>
+    <p>It is what the assignment asks for, and it means I understand every line on the page. There is no build step: the files in the repository are exactly the files GitHub Pages serves, so nothing can break between my editor and the live site.</p>
+
+    <h2>What I did</h2>
+    <ol class="steps">
+      <li>
+        <h3>Planned the folders</h3>
+        <p>I followed the suggested structure: lowercase file names, hyphens, no spaces. Every later assignment fits into the same folders.</p>
+<pre><code>kevinbest1.github.io/
+├── index.html              Home
+├── about.html              About
+├── public-speaking.html    Toastmasters log
+├── style.css               one stylesheet for every page
+├── assignments/
+│   ├── week01-git.html
+│   ├── week01-editor.html
+│   └── week02-website.html
+├── fonts/                  Space Grotesk, for headings
+└── images/
+    ├── assignments/
+    └── public-speaking/</code></pre>
+      </li>
+
+      <li>
+        <h3>Wrote the first page</h3>
+        <p>I started with <code>index.html</code>. Every page has the same skeleton: a <code>&lt;head&gt;</code> that names the page and links the stylesheet, a <code>&lt;header&gt;</code> with the menu, a <code>&lt;main&gt;</code> with the content, and a <code>&lt;footer&gt;</code>.</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Home | Kevin Kamanzi&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt; … menu … &lt;/header&gt;
+  &lt;main&gt; … page content … &lt;/main&gt;
+  &lt;footer&gt; … &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <p>The <code>viewport</code> line makes the page fit a phone screen instead of showing a shrunken desktop page.</p>
+      </li>
+
+      <li>
+        <h3>Made one menu that links every page</h3>
+        <p>The menu is a list of links, the same on every page. Pages inside <code>assignments/</code> start their links with <code>../</code> to go up one folder. <code>aria-current="page"</code> marks the page you are on, and the stylesheet underlines it.</p>
+<pre><code>&lt;nav aria-label="Main menu"&gt;
+  &lt;ul class="menu"&gt;
+    &lt;li&gt;&lt;a href="index.html" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="about.html"&gt;About&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="assignments/week01-git.html"&gt;Git and GitHub&lt;/a&gt;&lt;/li&gt;
+    …
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+      </li>
+
+      <li>
+        <h3>Styled it with one CSS file</h3>
+        <p>All colours and fonts sit at the top of <code>style.css</code> as variables, so the whole look changes in one place. The design is deliberately quiet: one off-white background, dark text, one orange accent used only for small markers and the line beside code. The site follows the visitor's light or dark setting:</p>
+<pre><code>:root {
+  --paper: #f7f6f3;
+  --ink: #15171a;
+  --accent: #ff4f00;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #111315; --ink: #e9e7e2; }
+}</code></pre>
+      </li>
+
+      <li>
+        <h3>Resized the images</h3>
+        <p>Each image must be under 300 kB. Photos from a phone or camera are several megabytes, so I made them smaller before committing. To check sizes in the terminal:</p>
+<pre><code>$ ls -lh images images/assignments</code></pre>
+        <div class="todo">paste the real output, showing every image under 300 kB, and say which tool you used to resize the photo.</div>
+      </li>
+
+      <li>
+        <h3>Published with GitHub Pages</h3>
+        <p>In the repository on GitHub: <strong>Settings</strong> → <strong>Pages</strong> → under <em>Build and deployment</em>, Source: <strong>Deploy from a branch</strong> → Branch: <strong>main</strong>, folder <strong>/ (root)</strong> → <strong>Save</strong>. After a minute the page shows "Your site is live at https://kevinbest1.github.io". Every <code>git push</code> to <code>main</code> now updates the site.</p>
+        <div class="todo">screenshot of Settings → Pages showing the site is live: save as images/assignments/week02-pages.png</div>
+      </li>
+
+      <li>
+        <h3>Checked it at its public address</h3>
+        <p>I opened <a href="https://kevinbest1.github.io">https://kevinbest1.github.io</a> on my computer and on my phone, and clicked every menu link.</p>
+        <div class="todo">confirm each of the six pages opened from the menu on the live site.</div>
+      </li>
+    </ol>
+
+    <h2>Problems and how I solved them</h2>
+    <div class="todo">a real problem from building or publishing, and the fix.</div>
+
+    <h2>Feedback from my team and what I changed</h2>
+    <div class="todo">group review: which two teammates reviewed this site, their notes (one clear thing, one missing or confusing step, one suggestion), and what you changed because of them.</div>
+
+    <h2>What I would improve next</h2>
+    <p class="todo">one or two things you would improve next, in your own words.</p>
+
+    <h2>What I learned</h2>
+    <p class="todo">two or three sentences in your own words.</p>
+
+    <h2>Files and references</h2>
+    <ul>
+      <li>All source files: <a href="https://github.com/kevinbest1/kevinbest1.github.io">github.com/kevinbest1/kevinbest1.github.io</a></li>
+      <li>GitHub Docs, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">Configuring a publishing source for GitHub Pages</a></li>
+      <li>MDN Web Docs, <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content">Structuring content with HTML</a> and <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics">CSS styling basics</a></li>
+      <li>Font: <a href="https://fonts.google.com/specimen/Space+Grotesk">Space Grotesk</a> by Florian Karsten, SIL Open Font License</li>
+      <li>Help: Claude (an AI assistant) helped write the HTML and CSS and this page.</li>
+    </ul>
+  </main>
+  <footer class="site-footer">
+    <p>Kevin Kamanzi · Applied Physics, University of Rwanda · Hand-written HTML and CSS, published with GitHub Pages.</p>
+  </footer>
+</body>
+</html>
